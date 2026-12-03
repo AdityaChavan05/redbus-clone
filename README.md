@@ -1,4 +1,4 @@
-# TedBus
+# RedBus
 
 TedBus is a MEAN stack application that replicates the functionalities of the popular bus booking service, RedBus. The application provides users with the ability to search for bus routes, book tickets, and manage their bookings.
 
