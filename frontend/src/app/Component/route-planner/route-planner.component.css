@@ -365,3 +365,10 @@ body.dark-mode #real-route-map .leaflet-tile-pane {
   .main-content-row { grid-template-columns: 1fr; }
   .food-cards-grid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 600px) {
+  .planner-header { padding: 16px 12px; }
+  .planner-title { font-size: 1.4rem; }
+  .map-box { height: 350px !important; }
+  .waypoint-row { flex-wrap: wrap; }
+}

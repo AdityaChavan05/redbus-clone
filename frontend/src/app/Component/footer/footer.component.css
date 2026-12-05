@@ -89,10 +89,21 @@
 @media (max-width: 860px) {
   .rb-footer-inner {
     grid-template-columns: 1fr 1fr;
+    gap: 20px;
   }
   .rb-footer-bottom {
     flex-direction: column;
     gap: 8px;
     text-align: center;
+  }
+}
+
+@media (max-width: 540px) {
+  .rb-modern-footer {
+    padding: 30px 16px 16px;
+  }
+  .rb-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 }

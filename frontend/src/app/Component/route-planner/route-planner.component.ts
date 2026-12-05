@@ -73,16 +73,49 @@ export class RoutePlannerComponent implements OnInit, AfterViewInit, OnDestroy {
     'Anantapur': [14.6819, 77.6006],
     'Hassan': [13.0033, 76.1004],
     'Hosur': [12.7409, 77.8253],
-    'Vellore': [12.9165, 79.1325]
+    'Vellore': [12.9165, 79.1325],
+    'Delhi': [28.6139, 77.2090],
+    'Jaipur': [26.9124, 75.7873],
+    'Ahmedabad': [23.0225, 72.5714],
+    'Surat': [21.1702, 72.8311],
+    'Vadodara': [22.3072, 73.1812],
+    'Kolkata': [22.5726, 88.3639],
+    'Lucknow': [26.8467, 80.9462],
+    'Varanasi': [25.3176, 82.9739],
+    'Indore': [22.7196, 75.8577],
+    'Bhopal': [23.2599, 77.4126],
+    'Chandigarh': [30.7333, 76.7794],
+    'Amritsar': [31.6340, 74.8723],
+    'Dehradun': [30.3165, 78.0322],
+    'Nagpur': [21.1458, 79.0882],
+    'Nashik': [19.9975, 73.7898],
+    'Visakhapatnam': [17.6868, 83.2185],
+    'Madurai': [9.9252, 78.1198],
+    'Kochi': [9.9312, 76.2673]
   };
 
   availableCities: string[] = [
     'Bengaluru',
     'Mumbai',
+    'Delhi',
+    'Jaipur',
+    'Ahmedabad',
+    'Surat',
+    'Vadodara',
     'Goa',
     'Pune',
     'Hyderabad',
     'Chennai',
+    'Kolkata',
+    'Lucknow',
+    'Varanasi',
+    'Indore',
+    'Bhopal',
+    'Chandigarh',
+    'Amritsar',
+    'Dehradun',
+    'Nagpur',
+    'Nashik',
     'Bidar',
     'Kalaburagi',
     'Humnabad',
@@ -91,7 +124,10 @@ export class RoutePlannerComponent implements OnInit, AfterViewInit, OnDestroy {
     'Solapur',
     'Mysuru',
     'Coimbatore',
-    'Vijayawada'
+    'Madurai',
+    'Kochi',
+    'Vijayawada',
+    'Visakhapatnam'
   ];
 
   origin: string = 'Bengaluru';
@@ -112,6 +148,12 @@ export class RoutePlannerComponent implements OnInit, AfterViewInit, OnDestroy {
   private markersLayer: any = null;
 
   ngOnInit(): void {
+    const storedSaved = localStorage.getItem('rb_saved_routes');
+    if (storedSaved) {
+      try {
+        this.savedRoutes = JSON.parse(storedSaved);
+      } catch (e) {}
+    }
     this.updateWaypointsForPair();
     this.generateRoutes();
   }
@@ -794,13 +836,15 @@ export class RoutePlannerComponent implements OnInit, AfterViewInit, OnDestroy {
     );
 
     if (!exists) {
-      this.savedRoutes.unshift({
+      const newItem: SavedRouteItem = {
         origin: this.origin,
         destination: this.destination,
         distance: this.selectedRoute.distanceKm,
         duration: this.selectedRoute.duration,
         date: new Date().toLocaleDateString()
-      });
+      };
+      this.savedRoutes.unshift(newItem);
+      localStorage.setItem('rb_saved_routes', JSON.stringify(this.savedRoutes));
     }
   }
 

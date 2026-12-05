@@ -283,3 +283,23 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 600px) {
+  .notif-header-card {
+    padding: 16px;
+  }
+  .notif-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .notif-type-pills {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .notif-item-card {
+    padding: 14px 12px;
+  }
+}

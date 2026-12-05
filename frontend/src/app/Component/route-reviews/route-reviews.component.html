@@ -1,5 +1,10 @@
 <div class="reviews-page-wrapper" [class.dark-theme]="isDarkMode">
 
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-banner" *ngIf="toastMessage">
+    <span>⭐ {{ toastMessage }}</span>
+  </div>
+
   <!-- ================= HERO HEADER ================= -->
   <header class="reviews-hero-stage">
     <div class="hero-inner-container">
@@ -61,6 +66,10 @@
               class="compose-textarea" 
               [placeholder]="t('form_comment_placeholder')"></textarea>
             
+            <div class="form-error-banner" *ngIf="formErrorMessage">
+              ⚠️ {{ formErrorMessage }}
+            </div>
+
             <div class="compose-actions-footer">
               <div class="rating-select-group">
                 <label>{{ t('form_rating_lbl') }}</label>
@@ -238,7 +247,19 @@
 
             <!-- Review Content -->
             <h3 class="rev-title">{{ t(rev.titleKey) }}</h3>
-            <p class="rev-comment-body">{{ t(rev.commentKey) }}</p>
+
+            <div *ngIf="!rev.isEditing">
+              <p class="rev-comment-body">{{ t(rev.commentKey) }}</p>
+            </div>
+
+            <!-- Inline 24h Edit Mode -->
+            <div *ngIf="rev.isEditing" class="edit-review-box">
+              <textarea [(ngModel)]="rev.editComment" rows="3" class="edit-textarea"></textarea>
+              <div class="edit-actions-row">
+                <button type="button" class="btn-save-edit" (click)="saveEdit(rev)">Save Update</button>
+                <button type="button" class="btn-cancel-edit" (click)="cancelEdit(rev)">Cancel</button>
+              </div>
+            </div>
 
             <!-- Bottom Actions -->
             <div class="rev-footer-row">
@@ -251,9 +272,23 @@
                 <span>{{ rev.helpfulCount }} {{ t('btn_helpful') }}</span>
               </button>
 
-              <button type="button" class="btn-helpful-action">
-                <span>↗️</span>
-                <span>{{ t('btn_share') }}</span>
+              <button 
+                *ngIf="canEdit(rev)" 
+                type="button" 
+                class="btn-helpful-action btn-edit-action" 
+                (click)="startEdit(rev)" 
+                title="Edit review within 24 hours of submission">
+                <span>✏️</span>
+                <span>Edit (24h)</span>
+              </button>
+
+              <span *ngIf="!canEdit(rev) && rev.createdAt" class="locked-badge" title="Editing locked after 24 hours">
+                🔒 Locked
+              </span>
+
+              <button type="button" class="btn-helpful-action btn-report-action" (click)="reportReview(rev)" title="Report inappropriate review">
+                <span>🚩</span>
+                <span>Report</span>
               </button>
             </div>
 

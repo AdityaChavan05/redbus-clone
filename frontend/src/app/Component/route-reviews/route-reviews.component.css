@@ -856,11 +856,132 @@ body.dark-mode .empty-reviews-box {
   margin-bottom: 8px;
 }
 
+/* Toast & Error Banners */
+.toast-banner {
+  position: fixed;
+  top: 75px;
+  right: 24px;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  z-index: 9999;
+  border-left: 4px solid #16a34a;
+}
+
+.form-error-banner {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* Edit Mode Box */
+.edit-review-box {
+  margin: 10px 0;
+}
+
+.edit-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.dark-theme .edit-textarea,
+body.dark-mode .edit-textarea {
+  background: #1e293b;
+  border-color: #334155;
+  color: #ffffff;
+}
+
+.edit-actions-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-save-edit {
+  background: #16a34a;
+  color: #ffffff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-cancel-edit {
+  background: #94a3b8;
+  color: #ffffff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.locked-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #94a3b8;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f1f5f9;
+}
+
+.dark-theme .locked-badge,
+body.dark-mode .locked-badge {
+  background: #1e293b;
+  color: #64748b;
+}
+
+.btn-report-action {
+  color: #94a3b8 !important;
+  margin-left: auto;
+}
+
+.btn-report-action:hover {
+  color: #ef4444 !important;
+}
+
 @media (max-width: 991px) {
   .main-two-col-layout {
     grid-template-columns: 1fr;
   }
   .compose-row-half {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-banner-content {
+    padding: 20px 16px;
+  }
+  .rating-summary-card {
+    padding: 16px;
+  }
+  .rating-bar-row {
+    gap: 6px;
+  }
+  .filter-pills-row {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
   }
 }

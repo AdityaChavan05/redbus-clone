@@ -62,3 +62,27 @@
 
   </div>
 </nav>
+
+<!-- Mobile Bottom Navigation Bar (Active on tablets & mobile screens <= 991px) -->
+<nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="mobile-nav-item">
+    <span class="m-icon">🚌</span>
+    <span class="m-label">{{ 'NAV.BUS_TICKETS' | translate }}</span>
+  </a>
+  <a routerLink="/planner" routerLinkActive="active" class="mobile-nav-item">
+    <span class="m-icon">🗺️</span>
+    <span class="m-label">{{ 'NAV.ROUTE_PLANNER' | translate }}</span>
+  </a>
+  <a routerLink="/community" routerLinkActive="active" class="mobile-nav-item">
+    <span class="m-icon">💬</span>
+    <span class="m-label">{{ 'NAV.COMMUNITY' | translate }}</span>
+  </a>
+  <a routerLink="/reviews" routerLinkActive="active" class="mobile-nav-item">
+    <span class="m-icon">⭐</span>
+    <span class="m-label">{{ 'NAV.REVIEWS' | translate }}</span>
+  </a>
+  <a routerLink="/profile" routerLinkActive="active" class="mobile-nav-item">
+    <span class="m-icon">👤</span>
+    <span class="m-label">{{ 'NAV.ACCOUNT' | translate }}</span>
+  </a>
+</nav>

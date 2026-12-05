@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 export interface BusFilterCriteria {
   primo: boolean;
@@ -15,19 +15,19 @@ export interface BusFilterCriteria {
   depAfter6PM: boolean;
 }
 
+export type BusFilterState = BusFilterCriteria;
+
 @Component({
   selector: 'app-left',
   templateUrl: './left.component.html',
   styleUrls: ['./left.component.css']
 })
-export class LeftComponent implements OnInit {
-  @Input() fromCity: string = 'Hyderabad';
-  @Input() toCity: string = 'Mumbai';
-  @Input() totalFilteredCount: number = 21;
-  @Input() distanceKm: number = 709;
-  @Input() duration: string = '14h 30m';
+export class LeftComponent {
+  @Input() fromCity: string = 'Bengaluru';
+  @Input() toCity: string = 'Chennai';
+  @Input() distanceKm: number = 346;
 
-  @Output() filtersChanged = new EventEmitter<BusFilterCriteria>();
+  @Output() filtersChange = new EventEmitter<BusFilterCriteria>();
 
   filters: BusFilterCriteria = {
     primo: false,
@@ -44,20 +44,12 @@ export class LeftComponent implements OnInit {
     depAfter6PM: false
   };
 
-  ngOnInit(): void {}
-
   toggleFilter(key: keyof BusFilterCriteria): void {
     this.filters[key] = !this.filters[key];
     this.emitFilters();
   }
 
-  onCheckboxChange(): void {
-    this.emitFilters();
-  }
-
-  applyQuickTip(): void {
-    this.filters.ac = true;
-    this.filters.highRated = true;
+  onDepartureTimeChange(): void {
     this.emitFilters();
   }
 
@@ -79,11 +71,7 @@ export class LeftComponent implements OnInit {
     this.emitFilters();
   }
 
-  get activeFilterCount(): number {
-    return Object.values(this.filters).filter(Boolean).length;
-  }
-
-  private emitFilters(): void {
-    this.filtersChanged.emit({ ...this.filters });
+  emitFilters(): void {
+    this.filtersChange.emit({ ...this.filters });
   }
 }

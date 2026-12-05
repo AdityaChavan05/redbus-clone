@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { url } from '../config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BusService {
-  private baseUrl = 'http://localhost:5000/api';
+  private baseUrl = `${url.replace(/\/+$/, '')}/api`;
 
   constructor(private http: HttpClient) {}
 

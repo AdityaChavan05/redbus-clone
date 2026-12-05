@@ -334,7 +334,7 @@
 
 .popular-routes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 16px;
 }
 
@@ -664,5 +664,22 @@
   }
   .btn-swap-cities {
     align-self: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-banner {
+    padding: 30px 14px;
+  }
+  .hero-main-title {
+    font-size: 1.55rem;
+    line-height: 1.3;
+  }
+  .hero-sub-title {
+    font-size: 0.88rem;
+  }
+  .popular-routes-grid,
+  .offers-horizontal-grid {
+    grid-template-columns: 1fr;
   }
 }

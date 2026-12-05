@@ -91,9 +91,8 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
 
   fromCity: string = 'Bengaluru';
   toCity: string = 'Mumbai';
-  journeyDate: string = '23 Nov, 2026';
+  journeyDate: string = '28 Nov, 2026';
 
-  // Special Feature: Booking for Women Mode & Adjacency Note
   isWomenBookingMode: boolean = false;
   femaleSeatNoteMessage: string = '';
 
@@ -102,7 +101,6 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
   filteredBusesList: BusItem[] = [];
   activeBusFilters: BusFilterCriteria | null = null;
 
-  // Modal & Multi-Step State
   floatingSelectedBus: BusItem | null = null;
   modalStep: 'seats' | 'board_drop' | 'passenger' | 'payment' = 'seats';
   activeDrawerTab: string = 'highlights';
@@ -114,7 +112,6 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
   selectedBoardingPoint: BoardingStop | null = null;
   selectedDroppingPoint: BoardingStop | null = null;
 
-  // Step 3: Empty & Compulsory Contact & Co-Traveller Details
   contactPhone: string = '';
   contactEmail: string = '';
   contactState: string = '';
@@ -123,18 +120,15 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
   passengersList: PassengerFormItem[] = [];
   showFormErrors: boolean = false;
 
-  // Add-on Radio Choices
   freeCancellationChoice: 'yes' | 'no' = 'no';
   tripGuaranteeChoice: 'yes' | 'no' = 'no';
   travelInsuranceChoice: 'yes' | 'no' = 'no';
 
-  // Optional GST Section
   hasGstNumber: boolean = false;
   gstNumberInput: string = '';
   gstBusinessName: string = '';
   gstBusinessAddress: string = '';
 
-  // All 28 Indian States & 8 Union Territories
   indianStatesList: string[] = [
     'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh',
     'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand',
@@ -147,7 +141,6 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
     'Jammu and Kashmir (UT)', 'Ladakh (UT)', 'Lakshadweep (UT)', 'Puducherry (UT)'
   ];
 
-  // Step 4: Payment Gateway & 15-Minute Countdown Timer
   paymentView: 'main' | 'card' | 'netbanking' | 'giftcard' = 'main';
   selectedMainPaymentMethod: 'qr' | 'upi_id' = 'qr';
   upiIdInput: string = '';
@@ -169,7 +162,6 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
   remainingSeconds: number = 900;
   private timerInterval: any;
 
-  // Confirmed RedBus e-Ticket Metadata
   paymentSuccess: boolean = false;
   generatedPnr: string = '';
   generatedTin: string = '';
@@ -182,18 +174,21 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
     'IDBI Bank', 'Canara Bank', 'Bank of Baroda', 'Bank of India', 'Bank of Maharashtra'
   ];
 
-  // Operator photos for Promo Strip & Special Offer Coupon Cards
+  // Operator-specific promo thumbnails (strictly matched to each operator's own uploaded photo)
   promoOperatorPhotos: Record<string, BusPhoto> = {
-    vrl: { baseName: 'front', url: 'assets/vrl-photos/front.jpg', title: 'VRL SuperBus', category: 'Exterior', tryIndex: -1 },
+    vrl: { baseName: 'front', url: 'assets/vrl-photos/front.png', title: 'VRL Travels', category: 'Exterior', tryIndex: -1 },
     orange: { baseName: 'ore1', url: 'assets/vrl-photos/ore1.jpg', title: 'Orange Tours & Travels', category: 'Exterior', tryIndex: -1 },
-    airavat: { baseName: 'ore1', url: 'assets/vrl-photos/ore1.jpg', title: 'Orange Luxury Coach', category: 'Exterior', tryIndex: -1 },
-    intrcity: { baseName: 'inter1', url: 'assets/vrl-photos/inter1.jpg', title: 'IntrCity SmartBus', category: 'Exterior', tryIndex: -1 },
-    eicher: { baseName: 'eicher1', url: 'assets/vrl-photos/eicher1.jpg', title: 'Executive Sleeper', category: 'Exterior', tryIndex: -1 },
+    intrcity: { baseName: 'inter1', url: 'assets/vrl-photos/inter1.png', title: 'IntrCity SmartBus', category: 'Exterior', tryIndex: -1 },
+    eicher: { baseName: 'eicher1', url: 'assets/vrl-photos/eicher1.png', title: 'Eicher Executive', category: 'Exterior', tryIndex: -1 },
     shyamoli: { baseName: 'shy1', url: 'assets/vrl-photos/shy1.jpg', title: 'Shyamoli Paribahan', category: 'Exterior', tryIndex: -1 },
-    srs: { baseName: 'srs1', url: 'assets/vrl-photos/srs1.jpg', title: 'S.R.S. Travels', category: 'Exterior', tryIndex: -1 }
+    srs: { baseName: 'srs1', url: 'assets/vrl-photos/srs1.jpg', title: 'S.R.S. Travels', category: 'Exterior', tryIndex: -1 },
+    sugama: { baseName: 'sug1', url: 'assets/vrl-photos/sug1.jpg', title: 'Sugama Tourist', category: 'Exterior', tryIndex: -1 },
+    zingbus: { baseName: 'zing1', url: 'assets/vrl-photos/zing1.jpg', title: 'Zingbus Plus', category: 'Exterior', tryIndex: -1 },
+    jabbar: { baseName: 'jab1', url: 'assets/vrl-photos/jab1.jpg', title: 'Jabbar Travels', category: 'Exterior', tryIndex: -1 },
+    national: { baseName: 'nat1', url: 'assets/vrl-photos/nat1.jpg', title: 'National Travels', category: 'Exterior', tryIndex: -1 },
+    morningstar: { baseName: 'morn1', url: 'assets/vrl-photos/morn1.jpg', title: 'Morning Star Travels', category: 'Exterior', tryIndex: -1 }
   };
 
-  fallbackBusPhoto: string = 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&auto=format&fit=crop&q=80';
   private globalEventsListener: any;
 
   dictionary: Record<string, Record<SupportedLanguage, string>> = {
@@ -352,32 +347,16 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
     this.filteredBusesList = this.busesList.filter(bus => {
       const fullDesc = `${bus.operatorname} ${bus.busname} ${bus.bustypename} ${bus.superBusBadge || ''}`.toLowerCase();
 
-      if (criteria.primo && !fullDesc.includes('primo') && bus.avgrating < 4.7) {
-        return false;
-      }
-      if (criteria.ac && (fullDesc.includes('non-a/c') || fullDesc.includes('non ac'))) {
-        return false;
-      }
-      if (criteria.sleeper && !fullDesc.includes('sleeper')) {
-        return false;
-      }
-      if (criteria.singleSeats && bus.singleSeats < 10) {
-        return false;
-      }
-      if (criteria.highRated && bus.avgrating < 4.6) {
-        return false;
-      }
-      if (criteria.liveTracking && bus.livetracking !== 1) {
-        return false;
-      }
-      if (criteria.volvo && !fullDesc.includes('volvo') && !fullDesc.includes('multi-axle')) {
-        return false;
-      }
+      if (criteria.primo && !fullDesc.includes('primo') && bus.avgrating < 4.7) return false;
+      if (criteria.ac && (fullDesc.includes('non-a/c') || fullDesc.includes('non ac'))) return false;
+      if (criteria.sleeper && !fullDesc.includes('sleeper')) return false;
+      if (criteria.singleSeats && bus.singleSeats < 10) return false;
+      if (criteria.highRated && bus.avgrating < 4.6) return false;
+      if (criteria.liveTracking && bus.livetracking !== 1) return false;
+      if (criteria.volvo && !fullDesc.includes('volvo') && !fullDesc.includes('multi-axle')) return false;
 
       const depHour = this.parseHour24(bus.busdeparturetime);
-      if (criteria.evening18to24 && !(depHour >= 18 && depHour <= 23)) {
-        return false;
-      }
+      if (criteria.evening18to24 && !(depHour >= 18 && depHour <= 23)) return false;
 
       const anyTimeCheckbox =
         criteria.depBefore6AM ||
@@ -390,9 +369,7 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
         const match6to12 = criteria.dep6AMto12PM && depHour >= 6 && depHour < 12;
         const match12to18 = criteria.dep12PMto6PM && depHour >= 12 && depHour < 18;
         const matchAfter18 = criteria.depAfter6PM && depHour >= 18;
-        if (!(matchBefore6 || match6to12 || match12to18 || matchAfter18)) {
-          return false;
-        }
+        if (!(matchBefore6 || match6to12 || match12to18 || matchAfter18)) return false;
       }
 
       return true;
@@ -409,13 +386,13 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
     return hrs;
   }
 
-  // Multi-format & multi-folder image resolver (.jpg, .png, .jpeg, .webp, .avif, .jfif)
+  // Multi-format & multi-folder image resolver; hides missing image slots cleanly
   handleImageError(event: Event, photo: BusPhoto): void {
     const img = event.target as HTMLImageElement;
     const candidateUrls = [
+      `assets/vrl-photos/${photo.baseName}.jpg`,
       `assets/vrl-photos/${photo.baseName}.png`,
       `assets/vrl-photos/${photo.baseName}.jpeg`,
-      `assets/vrl-photos/${photo.baseName}.jpg`,
       `assets/vrl-photos/${photo.baseName}.webp`,
       `assets/vrl-photos/${photo.baseName}.avif`,
       `assets/vrl-photos/${photo.baseName}.jfif`,
@@ -432,8 +409,13 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
 
     if (photo.tryIndex < candidateUrls.length) {
       img.src = candidateUrls[photo.tryIndex];
-    } else if (img.src !== this.fallbackBusPhoto) {
-      img.src = this.fallbackBusPhoto;
+    } else {
+      const card = img.closest('.photo-card-unit') as HTMLElement;
+      if (card) {
+        card.style.display = 'none';
+      } else {
+        img.style.display = 'none';
+      }
     }
   }
 
@@ -545,14 +527,14 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
 
     const boardingPoints: BoardingStop[] = rawOriginStops.map((st, idx) => ({
       time: boardingTimes[idx % boardingTimes.length],
-      date: this.journeyDate.split(',')[0] || '23 Nov',
+      date: this.journeyDate.split(',')[0] || '28 Nov',
       name: st.name,
       landmark: st.landmark
     }));
 
     const droppingPoints: BoardingStop[] = rawDestStops.map((st, idx) => ({
       time: droppingTimes[idx % droppingTimes.length],
-      date: '24 Nov',
+      date: '29 Nov',
       name: st.name,
       landmark: st.landmark
     }));
@@ -565,7 +547,6 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
     const rows = layout === 'volvo-42' ? 7 : (layout === 'sleeper-30' ? 5 : 6);
 
     for (let r = 1; r <= rows; r++) {
-      // ================= LOWER DECK =================
       const lLeftBooked = r === 2 || r === 5;
       const lLeftGender: 'M' | 'F' | undefined = r === 2 ? 'M' : (r === 5 ? 'F' : undefined);
 
@@ -617,7 +598,6 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
         isFemaleOnlyAvailable: lR2FemaleOnly
       });
 
-      // ================= UPPER DECK =================
       const uLeftBooked = r === 2 || r === 6;
       const uLeftGender: 'M' | 'F' | undefined = r === 2 ? 'F' : (r === 6 ? 'M' : undefined);
 
@@ -697,15 +677,23 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
       droppingPoints: metrics.droppingPoints
     };
 
-    const vrlVolvoPhotos = this.buildPhotoSet('vrl', ['front', 'chargeport', 'doubleseat', 'seatcompartment', 'seat', 'streeing', 'side1', 'side2', 'side3', 'side4']);
-    const airavatPhotos = this.buildPhotoSet('airavat');
-    const eicherPhotos = this.buildPhotoSet('eicher');
-    const tataPhotos = this.buildPhotoSet('tata');
-    const interPhotos = this.buildPhotoSet('inter');
+    // Dedicated photo sets matched strictly to their own operator
+    const vrlVolvoPhotos = this.buildPhotoSet(
+      'vrl',
+      ['front', 'chargeport', 'doubleseat', 'seatcompartment', 'seat', 'streeing', 'steering', 'side1', 'side2', 'side3', 'side4'],
+      'png'
+    );
+    const eicherPhotos = this.buildPhotoSet('eicher', undefined, 'png');
+    const tataPhotos = this.buildPhotoSet('tata', ['tata2', 'tata3', 'tata4', 'tata5', 'tata6', 'tata7', 'tata8', 'tata9', 'tata10'], 'png');
+    const interPhotos = this.buildPhotoSet('inter', undefined, 'png');
     const shyamoliPhotos = this.buildPhotoSet('shy', ['shy1', 'shy2', 'shy3', 'shy4', 'shy5', 'shy6', 'shy7', 'shy8', 'shy9', 'shy10'], 'jpg');
     const srsPhotos = this.buildPhotoSet('srs', ['srs1', 'srs2', 'srs3', 'srs4', 'srs5', 'srs6', 'srs7', 'srs8', 'srs9', 'srs10'], 'jpg');
-    // Newly uploaded Orange Tours & Travels photos: ore1.jpg to ore10.jpg
     const orangePhotos = this.buildPhotoSet('ore', ['ore1', 'ore2', 'ore3', 'ore4', 'ore5', 'ore6', 'ore7', 'ore8', 'ore9', 'ore10'], 'jpg');
+    const sugamaPhotos = this.buildPhotoSet('sug', ['sug1', 'sug2', 'sug3', 'sug4', 'sug5', 'sug6', 'sug7', 'sug8', 'sug9'], 'jpg');
+    const zingbusPhotos = this.buildPhotoSet('zing', ['zing1', 'zing2', 'zing3', 'zing4', 'zing5', 'zing6', 'zing7', 'zing8', 'zing9'], 'jpg');
+    const jabbarPhotos = this.buildPhotoSet('jab', ['jab1', 'jab2', 'jab3', 'jab4', 'jab5', 'jab6', 'jab7', 'jab8', 'jab9', 'jab10'], 'jpg');
+    const nationalPhotos = this.buildPhotoSet('nat', ['nat1', 'nat2', 'nat3', 'nat4', 'nat5', 'nat6', 'nat7', 'nat8', 'nat9', 'nat10'], 'jpg');
+    const morningStarPhotos = this.buildPhotoSet('morn', ['morn1', 'morn2', 'morn3', 'morn4', 'morn5', 'morn6', 'morn7', 'morn8', 'morn9'], 'jpg');
 
     const defaultAmenities: BusAmenity[] = [
       { icon: '🛏️', name: 'Blankets' },
@@ -750,6 +738,62 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
         routedetails: dynamicRoute, amenities: defaultAmenities, photos: orangePhotos, seats: this.generateSeats('volvo-42', pClub)
       },
       {
+        _id: 'ZINGBUS-19', operatorname: 'Zingbus', busname: 'Zingbus Maxx & Plus Volvo',
+        bustypename: 'Volvo Multi-Axle A/C Sleeper (2+1)', superBusBadge: 'Zingbus Maxx • Primo',
+        busdeparturetime: '08:15 PM', busarrivaltime: '08:45 AM', seatprivce: pSmart - 30, avgrating: 4.8, totalreview: 2840,
+        livetracking: 1, reschedulable: 1, availableSeats: 29, singleSeats: 10, totalSeats: 36,
+        hasWomenOffer: true, womenDiscountPct: 10, layoutType: 'sleeper-36',
+        routedetails: dynamicRoute, amenities: defaultAmenities, photos: zingbusPhotos, seats: this.generateSeats('sleeper-36', pSmart - 30)
+      },
+      {
+        _id: 'NAT-12', operatorname: 'National Travels', busname: 'National Mercedes & Scania Sleeper',
+        bustypename: 'Multi-Axle A/C Sleeper (2+1)', superBusBadge: 'Primo • Sultan & Yaarana',
+        busdeparturetime: '11:00 PM', busarrivaltime: '09:45 AM', seatprivce: pVolvo - 50, avgrating: 4.9, totalreview: 3890,
+        livetracking: 1, reschedulable: 1, availableSeats: 30, singleSeats: 10, totalSeats: 36,
+        hasWomenOffer: true, womenDiscountPct: 10, layoutType: 'sleeper-36',
+        routedetails: dynamicRoute, amenities: defaultAmenities, photos: nationalPhotos, seats: this.generateSeats('sleeper-36', pVolvo - 50)
+      },
+      {
+        _id: 'JABBAR-10', operatorname: 'Jabbar Travels', busname: 'Jabbar Volvo 9600s & BharatBenz',
+        bustypename: 'A/C Sleeper & Semi-Sleeper (2+1)', superBusBadge: 'Super High Deck • 36 Berths',
+        busdeparturetime: '09:30 PM', busarrivaltime: '08:45 AM', seatprivce: pAcSleeper, avgrating: 4.6, totalreview: 2480,
+        livetracking: 1, reschedulable: 1, availableSeats: 32, singleSeats: 11, totalSeats: 36,
+        hasWomenOffer: true, womenDiscountPct: 10, layoutType: 'sleeper-36',
+        routedetails: dynamicRoute, amenities: defaultAmenities, photos: jabbarPhotos, seats: this.generateSeats('sleeper-36', pAcSleeper)
+      },
+      {
+        _id: 'MSTAR-11', operatorname: 'Morning Star Travels', busname: 'Morning Star Scania & Volvo',
+        bustypename: 'Scania Multi-Axle A/C Sleeper (2+1)', superBusBadge: 'Platinum Class • 36 Berths',
+        busdeparturetime: '09:15 PM', busarrivaltime: '08:30 AM', seatprivce: pAcSleeper + 30, avgrating: 4.6, totalreview: 2100,
+        livetracking: 1, reschedulable: 1, availableSeats: 28, singleSeats: 9, totalSeats: 36,
+        hasWomenOffer: false, layoutType: 'sleeper-36',
+        routedetails: dynamicRoute, amenities: defaultAmenities, photos: morningStarPhotos, seats: this.generateSeats('sleeper-36', pAcSleeper + 30)
+      },
+      {
+        _id: 'SHYAMOLI-18', operatorname: 'Shyamoli Paribahan', busname: 'Volvo 9600s Multi-Axle Starz',
+        bustypename: 'Volvo 9600s Multi-Axle A/C Sleeper (2+1)', superBusBadge: 'Volvo 9600s • Primo',
+        busdeparturetime: '05:30 PM', busarrivaltime: '06:15 AM', seatprivce: pVolvo - 30, avgrating: 4.7, totalreview: 2450,
+        livetracking: 1, reschedulable: 1, availableSeats: 32, singleSeats: 10, totalSeats: 42,
+        hasWomenOffer: true, womenDiscountPct: 10, layoutType: 'volvo-42',
+        routedetails: dynamicRoute, amenities: defaultAmenities, photos: shyamoliPhotos, seats: this.generateSeats('volvo-42', pVolvo - 30)
+      },
+      {
+        _id: 'SUGAMA-13', operatorname: 'Sugama Tourist', busname: 'Sugama Executive Sleeper',
+        bustypename: '2+1 Executive Sleeper Coach', superBusBadge: 'Simply Comfortable • 30 Berths',
+        busdeparturetime: '07:00 PM', busarrivaltime: '07:30 AM', seatprivce: pNonAc - 30, avgrating: 4.4, totalreview: 1620,
+        livetracking: 1, reschedulable: 1, availableSeats: 25, singleSeats: 8, totalSeats: 30,
+        hasWomenOffer: false, layoutType: 'sleeper-30',
+        routedetails: dynamicRoute, amenities: defaultAmenities, photos: sugamaPhotos, seats: this.generateSeats('sleeper-30', pNonAc - 30)
+      },
+      {
+        _id: 'INTRCITY-06', operatorname: 'IntrCity SmartBus', busname: 'SmartBus BharatBenz',
+        bustypename: 'BharatBenz AC Sleeper with Washroom (2+1)', superBusBadge: 'Primo • Onboard Washroom',
+        busdeparturetime: '09:00 PM', busarrivaltime: '06:40 AM', seatprivce: pSmart, avgrating: 4.8, totalreview: 3140,
+        livetracking: 1, reschedulable: 1, availableSeats: 28, singleSeats: 9, totalSeats: 36,
+        hasWomenOffer: true, womenDiscountPct: 10, layoutType: 'sleeper-36',
+        routedetails: dynamicRoute, amenities: defaultAmenities, photos: interPhotos, seats: this.generateSeats('sleeper-36', pSmart)
+      },
+      {
         _id: 'VRL-EICH-03', operatorname: 'VRL Travels', busname: 'Eicher AC Sleeper',
         bustypename: 'Eicher Executive A/C Sleeper (2+1)', superBusBadge: 'Comfort Line',
         busdeparturetime: '07:45 PM', busarrivaltime: '07:15 AM', seatprivce: pAcSleeper, avgrating: 4.7, totalreview: 2910,
@@ -774,14 +818,6 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
         routedetails: dynamicRoute, amenities: defaultAmenities, photos: tataPhotos, seats: this.generateSeats('sleeper-36', pHybrid)
       },
       {
-        _id: 'INTRCITY-06', operatorname: 'IntrCity SmartBus', busname: 'SmartBus BharatBenz',
-        bustypename: 'BharatBenz AC Sleeper with Washroom (2+1)', superBusBadge: 'Primo • Onboard Washroom',
-        busdeparturetime: '09:00 PM', busarrivaltime: '06:40 AM', seatprivce: pSmart, avgrating: 4.8, totalreview: 3140,
-        livetracking: 1, reschedulable: 1, availableSeats: 28, singleSeats: 9, totalSeats: 36,
-        hasWomenOffer: true, womenDiscountPct: 10, layoutType: 'sleeper-36',
-        routedetails: dynamicRoute, amenities: defaultAmenities, photos: interPhotos, seats: this.generateSeats('sleeper-36', pSmart)
-      },
-      {
         _id: 'ORANGE-08', operatorname: 'Orange Travels', busname: 'Orange Mercedes Coach',
         bustypename: 'Mercedes-Benz AC Sleeper (2+1)', superBusBadge: '36 Berths',
         busdeparturetime: '08:45 PM', busarrivaltime: '08:15 AM', seatprivce: pSmart - 50, avgrating: 4.6, totalreview: 1820,
@@ -789,45 +825,14 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
         hasWomenOffer: true, womenDiscountPct: 10, layoutType: 'sleeper-36',
         routedetails: dynamicRoute, amenities: defaultAmenities, photos: orangePhotos, seats: this.generateSeats('sleeper-36', pSmart - 50)
       },
+      // Operators without dedicated uploaded photos use photos: [] so another operator's bus photo is NEVER shown
       {
         _id: 'KALLADA-09', operatorname: 'Kallada Travels', busname: 'Kallada Luxury Coach',
         bustypename: 'AC Sleeper (2+1)', superBusBadge: '30 Berths',
         busdeparturetime: '02:15 PM', busarrivaltime: '02:45 AM', seatprivce: pAcSleeper - 20, avgrating: 4.4, totalreview: 1450,
         livetracking: 1, reschedulable: 1, availableSeats: 24, singleSeats: 8, totalSeats: 30,
         hasWomenOffer: false, layoutType: 'sleeper-30',
-        routedetails: dynamicRoute, amenities: defaultAmenities, photos: eicherPhotos, seats: this.generateSeats('sleeper-30', pAcSleeper - 20)
-      },
-      {
-        _id: 'JABBAR-10', operatorname: 'Jabbar Travels', busname: 'Jabbar Express',
-        bustypename: 'AC Seater (2+2)', superBusBadge: '45 Seats',
-        busdeparturetime: '09:30 AM', busarrivaltime: '09:45 PM', seatprivce: pSeater, avgrating: 4.2, totalreview: 980,
-        livetracking: 1, reschedulable: 1, availableSeats: 36, singleSeats: 12, totalSeats: 45,
-        hasWomenOffer: false, layoutType: 'seater-45',
-        routedetails: dynamicRoute, amenities: defaultAmenities, photos: airavatPhotos, seats: this.generateSeats('sleeper-36', pSeater)
-      },
-      {
-        _id: 'MSTAR-11', operatorname: 'Morning Star Travels', busname: 'Morning Star Deluxe',
-        bustypename: 'AC Sleeper (2+1)', superBusBadge: '36 Berths',
-        busdeparturetime: '09:15 PM', busarrivaltime: '08:30 AM', seatprivce: pAcSleeper + 30, avgrating: 4.5, totalreview: 2100,
-        livetracking: 1, reschedulable: 1, availableSeats: 28, singleSeats: 9, totalSeats: 36,
-        hasWomenOffer: false, layoutType: 'sleeper-36',
-        routedetails: dynamicRoute, amenities: defaultAmenities, photos: vrlVolvoPhotos, seats: this.generateSeats('sleeper-36', pAcSleeper + 30)
-      },
-      {
-        _id: 'NAT-12', operatorname: 'National Travels', busname: 'National Bharat Benz',
-        bustypename: 'AC Sleeper (2+1)', superBusBadge: 'Primo • 36 Berths',
-        busdeparturetime: '11:00 PM', busarrivaltime: '09:45 AM', seatprivce: pVolvo - 50, avgrating: 4.9, totalreview: 3890,
-        livetracking: 1, reschedulable: 1, availableSeats: 30, singleSeats: 10, totalSeats: 36,
-        hasWomenOffer: true, womenDiscountPct: 10, layoutType: 'sleeper-36',
-        routedetails: dynamicRoute, amenities: defaultAmenities, photos: interPhotos, seats: this.generateSeats('sleeper-36', pVolvo - 50)
-      },
-      {
-        _id: 'SUGAMA-13', operatorname: 'Sugama Tourist', busname: 'Sugama Executive',
-        bustypename: 'Non-AC Sleeper (2+1)', superBusBadge: '30 Berths',
-        busdeparturetime: '07:00 PM', busarrivaltime: '07:30 AM', seatprivce: pNonAc - 30, avgrating: 4.1, totalreview: 1120,
-        livetracking: 0, reschedulable: 1, availableSeats: 25, singleSeats: 8, totalSeats: 30,
-        hasWomenOffer: false, layoutType: 'sleeper-30',
-        routedetails: dynamicRoute, amenities: defaultAmenities, photos: tataPhotos, seats: this.generateSeats('sleeper-30', pNonAc - 30)
+        routedetails: dynamicRoute, amenities: defaultAmenities, photos: [], seats: this.generateSeats('sleeper-30', pAcSleeper - 20)
       },
       {
         _id: 'BHARATHI-14', operatorname: 'Bharathi Travels', busname: 'Bharathi Multi-Axle',
@@ -835,7 +840,7 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
         busdeparturetime: '05:15 AM', busarrivaltime: '05:45 PM', seatprivce: pSeater + 40, avgrating: 4.3, totalreview: 870,
         livetracking: 1, reschedulable: 1, availableSeats: 37, singleSeats: 12, totalSeats: 45,
         hasWomenOffer: false, layoutType: 'seater-45',
-        routedetails: dynamicRoute, amenities: defaultAmenities, photos: airavatPhotos, seats: this.generateSeats('sleeper-36', pSeater + 40)
+        routedetails: dynamicRoute, amenities: defaultAmenities, photos: [], seats: this.generateSeats('sleeper-36', pSeater + 40)
       },
       {
         _id: 'KPN-15', operatorname: 'KPN Travels', busname: 'KPN Royal Coach',
@@ -843,7 +848,7 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
         busdeparturetime: '08:00 PM', busarrivaltime: '08:15 AM', seatprivce: pAcSleeper, avgrating: 4.4, totalreview: 2340,
         livetracking: 1, reschedulable: 1, availableSeats: 28, singleSeats: 9, totalSeats: 36,
         hasWomenOffer: false, layoutType: 'sleeper-36',
-        routedetails: dynamicRoute, amenities: defaultAmenities, photos: eicherPhotos, seats: this.generateSeats('sleeper-36', pAcSleeper)
+        routedetails: dynamicRoute, amenities: defaultAmenities, photos: [], seats: this.generateSeats('sleeper-36', pAcSleeper)
       },
       {
         _id: 'GREENLINE-16', operatorname: 'GreenLine Travels', busname: 'GreenLine Express',
@@ -851,7 +856,7 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
         busdeparturetime: '06:30 PM', busarrivaltime: '07:00 AM', seatprivce: pSeater + 20, avgrating: 4.2, totalreview: 760,
         livetracking: 1, reschedulable: 1, availableSeats: 35, singleSeats: 11, totalSeats: 45,
         hasWomenOffer: false, layoutType: 'seater-45',
-        routedetails: dynamicRoute, amenities: defaultAmenities, photos: airavatPhotos, seats: this.generateSeats('sleeper-36', pSeater + 20)
+        routedetails: dynamicRoute, amenities: defaultAmenities, photos: [], seats: this.generateSeats('sleeper-36', pSeater + 20)
       },
       {
         _id: 'PAULO-17', operatorname: 'Paulo Travels', busname: 'Paulo Luxury Coach',
@@ -859,23 +864,7 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
         busdeparturetime: '09:45 PM', busarrivaltime: '09:15 AM', seatprivce: pAcSleeper + 50, avgrating: 4.5, totalreview: 1980,
         livetracking: 1, reschedulable: 1, availableSeats: 27, singleSeats: 9, totalSeats: 36,
         hasWomenOffer: false, layoutType: 'sleeper-36',
-        routedetails: dynamicRoute, amenities: defaultAmenities, photos: vrlVolvoPhotos, seats: this.generateSeats('sleeper-36', pAcSleeper + 50)
-      },
-      {
-        _id: 'SHYAMOLI-18', operatorname: 'Shyamoli Paribahan', busname: 'Volvo 9600s Multi-Axle Starz',
-        bustypename: 'Volvo 9600s Multi-Axle A/C Sleeper (2+1)', superBusBadge: 'Volvo 9600s • Primo',
-        busdeparturetime: '05:30 PM', busarrivaltime: '06:15 AM', seatprivce: pVolvo - 30, avgrating: 4.7, totalreview: 2450,
-        livetracking: 1, reschedulable: 1, availableSeats: 32, singleSeats: 10, totalSeats: 42,
-        hasWomenOffer: true, womenDiscountPct: 10, layoutType: 'volvo-42',
-        routedetails: dynamicRoute, amenities: defaultAmenities, photos: shyamoliPhotos, seats: this.generateSeats('volvo-42', pVolvo - 30)
-      },
-      {
-        _id: 'ZINGBUS-19', operatorname: 'Zingbus', busname: 'Zingbus Premium',
-        bustypename: 'AC Sleeper (2+1)', superBusBadge: 'Primo • 36 Berths',
-        busdeparturetime: '08:15 PM', busarrivaltime: '08:45 AM', seatprivce: pSmart - 30, avgrating: 4.8, totalreview: 2840,
-        livetracking: 1, reschedulable: 1, availableSeats: 29, singleSeats: 10, totalSeats: 36,
-        hasWomenOffer: true, womenDiscountPct: 10, layoutType: 'sleeper-36',
-        routedetails: dynamicRoute, amenities: defaultAmenities, photos: interPhotos, seats: this.generateSeats('sleeper-36', pSmart - 30)
+        routedetails: dynamicRoute, amenities: defaultAmenities, photos: [], seats: this.generateSeats('sleeper-36', pAcSleeper + 50)
       },
       {
         _id: 'NUEGO-20', operatorname: 'NueGo', busname: 'NueGo Electric Coach',
@@ -883,7 +872,7 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
         busdeparturetime: '07:00 PM', busarrivaltime: '07:15 AM', seatprivce: pHybrid - 80, avgrating: 4.7, totalreview: 1540,
         livetracking: 1, reschedulable: 1, availableSeats: 34, singleSeats: 11, totalSeats: 40,
         hasWomenOffer: true, womenDiscountPct: 10, layoutType: 'seater-40',
-        routedetails: dynamicRoute, amenities: defaultAmenities, photos: airavatPhotos, seats: this.generateSeats('sleeper-36', pHybrid - 80)
+        routedetails: dynamicRoute, amenities: defaultAmenities, photos: [], seats: this.generateSeats('sleeper-36', pHybrid - 80)
       },
       {
         _id: 'PTC-21', operatorname: 'PTC SkyBus', busname: 'PTC Volvo Eicher',
@@ -891,7 +880,7 @@ export class SelectbusPageComponent implements OnInit, OnDestroy {
         busdeparturetime: '07:15 PM', busarrivaltime: '07:45 AM', seatprivce: pHybrid, avgrating: 4.5, totalreview: 1190,
         livetracking: 1, reschedulable: 1, availableSeats: 31, singleSeats: 10, totalSeats: 40,
         hasWomenOffer: false, layoutType: 'hybrid-40',
-        routedetails: dynamicRoute, amenities: defaultAmenities, photos: eicherPhotos, seats: this.generateSeats('sleeper-36', pHybrid)
+        routedetails: dynamicRoute, amenities: defaultAmenities, photos: [], seats: this.generateSeats('sleeper-36', pHybrid)
       }
     ];
 

@@ -1,85 +1,359 @@
-<div class="ProfilePannel">
-    <div class="leftPart">
-      <ul class="leftPannel">
-        <li class="leftPannel_eachListItem">
-          <mat-icon style="color: grey; font-size: 30px; height: 100% ;width:100%;">perm_identity</mat-icon>
-  
-          <div class="leftPannel_eachListItem_text">
-            {{ 'Dashboard' }}
+<div class="account-page-wrapper" [class.dark-theme]="isDarkMode">
+
+  <!-- Toast Notification -->
+  <div class="account-toast" *ngIf="toastMessage">{{ toastMessage }}</div>
+
+  <!-- TOP HERO BANNER -->
+  <section class="account-hero-strip">
+    <div class="account-hero-inner">
+      <div class="hero-user-identity">
+        <div class="hero-avatar-circle">{{ userInitials }}</div>
+        <div>
+          <div class="hero-name-row">
+            <h1>{{ userProfile.fullName }}</h1>
+            <span class="verified-member-pill">✔ Verified redBus Member</span>
           </div>
-  
-        </li>
-        <div class="line"></div>
-        <!-- Other list items -->
-        <li class="leftPannel_eachListOption" (click)="handlelistitemclick('trips')">
-          <i class="material-icons" style="color: grey; font-size: 30px;">location_on</i>
-  
-          <div class="leftPannel_eachListItem_text">My Trips</div>
-        </li>
-        <div class="line"></div>
-        <!-- Add other list items here -->
-        <li class="leftPannel_eachListOption" (click)="handlelistitemclick('profile')">
-          <i class="material-icons" style="color: grey; font-size: 30px;">settings</i>
-          <div class="leftPannel_eachListItem_text">My Profile</div>
-        </li>
-        <div class="line"></div>
-        <li class="leftPannel_eachListOption" (click)="handlelistitemclick('wallet')">
-          <i class="material-icons" style="color: grey; font-size: 30px;">account_balance_wallet</i>
-  
-          <div class="leftPannel_eachListItem_text">Wallet</div>
-        </li>
-        <div class="line"></div>
-      </ul>
-    </div>
-    <div class="seprator"></div>
-  
-    <div *ngIf="selecteditem === 'trips'">
-      <!-- MyTrips component or content -->
-      <app-my-trip [booking]="mytrip"></app-my-trip> 
-    </div>
-    <div *ngIf="selecteditem === 'wallet'">
-      Wallet feature coming soon...
-    </div>
-    <div *ngIf="selecteditem === 'profile'" class="rightPannel">
-      <span class="profileHeading">{{ 'My Profile' }}</span>
-      <div class="profilebox">
-        <div style="display: flex; justify-content: space-between">
-          <div
-            style="display: flex; flex-direction: column; margin-left: 20px; height: 50px; justify-content: space-evenly">
-            <div class="userDetailHeading">Your name</div>
-            <div class="userDetailInfo">{{ currentcustomer ? currentname : 'User' }}</div>
-          </div>
-          <div
-            style="display: flex; flex-direction: column; margin-left: 20px; height: 50px; justify-content: space-evenly">
-            <div class="userDetailHeading">Date of Birth</div>
-            <div class="userDetailInfo">1993-03-04</div>
-          </div>
-        </div>
-        <div style="display: flex; justify-content: space-between; margin-top: 5%">
-          <div
-            style="display: flex; flex-direction: column; margin-left: 20px; height: 50px; justify-content: space-evenly">
-            <div class="userDetailHeading">Gender</div>
-            <div class="userDetailInfo">{{ currentcustomer ? currentcustomer.gender : '-' }}</div>
-          </div>
-        </div>
-        <div style="display: flex; justify-content: space-between; margin-top: 5%">
-          <div class="contactLine"></div>
-          <div class="contactDetailsHeading">Contact Details</div>
-          <div class="contactLine"></div>
-        </div>
-        <div style="display: flex; justify-content: space-between; margin-top: 5%">
-          <div
-            style="display: flex; flex-direction: column; margin-left: 20px; height: 50px; justify-content: space-evenly">
-            <div class="userDetailHeading">email</div>
-            <div class="userDetailInfo">{{ currentcustomer ? currentemail : '-' }}</div>
-          </div>
-          <div
-            style="display: flex; flex-direction: column; margin-left: 20px; height: 50px; justify-content: space-evenly">
-            <div class="userDetailHeading">phone</div>
-            <div class="userDetailInfo">{{ currentphone }}</div>
-          </div>
+          <p class="hero-contact-sub">+91 {{ userProfile.mobile }} • {{ userProfile.email }} • {{ userProfile.city }}, {{ userProfile.state }}</p>
         </div>
       </div>
-  
+
+      <div class="hero-quick-stats">
+        <div class="stat-pill-card" (click)="activeTab = 'wallet'">
+          <span class="stat-lbl">redBus Wallet</span>
+          <strong class="stat-val green">₹{{ walletBalance }}</strong>
+        </div>
+        <div class="stat-pill-card" (click)="activeTab = 'trips'">
+          <span class="stat-lbl">Total Trips</span>
+          <strong class="stat-val">{{ tripsList.length }}</strong>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <!-- MAIN 2-COLUMN ACCOUNT WORKSPACE -->
+  <div class="account-main-container">
+
+    <!-- LEFT NAVIGATION SIDEBAR -->
+    <aside class="account-sidebar-nav">
+      <button type="button" class="nav-tab-btn" [class.active]="activeTab === 'trips'" (click)="activeTab = 'trips'">
+        <span class="nav-ico">🎫</span>
+        <div>
+          <strong>My Trips</strong>
+          <small>Upcoming, completed &amp; cancelled</small>
+        </div>
+      </button>
+
+      <button type="button" class="nav-tab-btn" [class.active]="activeTab === 'profile'" (click)="activeTab = 'profile'">
+        <span class="nav-ico">👤</span>
+        <div>
+          <strong>My Profile</strong>
+          <small>Personal &amp; contact details</small>
+        </div>
+      </button>
+
+      <button type="button" class="nav-tab-btn" [class.active]="activeTab === 'wallet'" (click)="activeTab = 'wallet'">
+        <span class="nav-ico">💳</span>
+        <div>
+          <strong>Wallet &amp; Offers</strong>
+          <small>₹{{ walletBalance }} balance &amp; coupons</small>
+        </div>
+      </button>
+
+      <button type="button" class="nav-tab-btn" [class.active]="activeTab === 'travellers'" (click)="activeTab = 'travellers'">
+        <span class="nav-ico">👥</span>
+        <div>
+          <strong>Co-Travellers</strong>
+          <small>Saved passengers ({{ coTravellers.length }})</small>
+        </div>
+      </button>
+
+      <button type="button" class="nav-tab-btn" [class.active]="activeTab === 'payments'" (click)="activeTab = 'payments'">
+        <span class="nav-ico">⚡</span>
+        <div>
+          <strong>Saved UPI &amp; Cards</strong>
+          <small>1-click checkout methods</small>
+        </div>
+      </button>
+
+      <button type="button" class="nav-tab-btn" [class.active]="activeTab === 'help'" (click)="activeTab = 'help'">
+        <span class="nav-ico">🎧</span>
+        <div>
+          <strong>24x7 Help &amp; FAQs</strong>
+          <small>Support, refunds &amp; policies</small>
+        </div>
+      </button>
+    </aside>
+
+    <!-- RIGHT CONTENT PANEL -->
+    <main class="account-content-panel">
+
+      <!-- ============================================================== -->
+      <!-- TAB 1: MY TRIPS                                                -->
+      <!-- ============================================================== -->
+      <section *ngIf="activeTab === 'trips'" class="panel-section-stack">
+        <div class="panel-header-bar">
+          <div>
+            <h2>My Bus Bookings</h2>
+            <p class="panel-sub">Manage your mTickets, download PDFs, or rebook past routes</p>
+          </div>
+
+          <div class="trip-filter-pills">
+            <button type="button" class="filter-chip" [class.active]="tripFilter === 'upcoming'" (click)="tripFilter = 'upcoming'">Upcoming</button>
+            <button type="button" class="filter-chip" [class.active]="tripFilter === 'completed'" (click)="tripFilter = 'completed'">Completed</button>
+            <button type="button" class="filter-chip" [class.active]="tripFilter === 'cancelled'" (click)="tripFilter = 'cancelled'">Cancelled</button>
+          </div>
+        </div>
+
+        <div class="trip-cards-list" *ngIf="filteredTrips.length > 0">
+          <article class="modern-trip-card" *ngFor="let trip of filteredTrips">
+            <div class="trip-card-top-strip">
+              <div class="trip-op-info">
+                <span class="bus-badge-ico">🚌</span>
+                <div>
+                  <strong>{{ trip.operatorName }}</strong>
+                  <small>{{ trip.busType }}</small>
+                </div>
+              </div>
+              <div class="trip-ids-right">
+                <span class="status-badge" [ngClass]="trip.status">{{ trip.status | uppercase }}</span>
+                <small>TIN: {{ trip.tin }} • PNR: {{ trip.pnr }}</small>
+              </div>
+            </div>
+
+            <div class="trip-route-grid">
+              <div>
+                <span class="r-lbl">FROM</span>
+                <strong class="r-city">{{ trip.fromCity }}</strong>
+                <small>{{ trip.departureTime }} • {{ trip.boardingPoint }}</small>
+              </div>
+              <div class="r-arrow-box">
+                <span class="r-date-pill">{{ trip.journeyDate }}</span>
+                <div class="r-arrow-line">➔</div>
+              </div>
+              <div class="r-right">
+                <span class="r-lbl">TO</span>
+                <strong class="r-city">{{ trip.toCity }}</strong>
+                <small>{{ trip.arrivalTime }} • {{ trip.droppingPoint }}</small>
+              </div>
+            </div>
+
+            <div class="trip-card-footer">
+              <div class="trip-pax-meta">
+                <span><strong>Seats:</strong> {{ trip.seats.join(', ') }}</span> •
+                <span><strong>Travellers:</strong> {{ trip.passengerNames.join(', ') }}</span> •
+                <span class="fare-highlight">Paid: ₹{{ trip.totalPaid }}</span>
+              </div>
+
+              <div class="trip-action-btns">
+                <button type="button" class="btn-outline-sm" (click)="downloadTripPdf(trip)">📥 e-Ticket PDF</button>
+                <button type="button" class="btn-danger-sm" *ngIf="trip.status === 'upcoming'" (click)="cancelUpcomingTrip(trip)">Cancel Ticket</button>
+                <button type="button" class="btn-primary-sm" *ngIf="trip.status !== 'upcoming'" (click)="bookAgain(trip)">Book Again</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-state-box" *ngIf="filteredTrips.length === 0">
+          <div style="font-size:2.2rem;">🚌</div>
+          <h3>No {{ tripFilter }} trips found</h3>
+          <p>Ready for your next journey? Search 4,400+ verified bus operators across India.</p>
+          <button type="button" class="btn-primary-sm" routerLink="/">Search Buses</button>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 2: MY PROFILE                                              -->
+      <!-- ============================================================== -->
+      <section *ngIf="activeTab === 'profile'" class="panel-card-box">
+        <div class="panel-header-bar">
+          <div>
+            <h2>Personal &amp; Contact Information</h2>
+            <p class="panel-sub">Keep your profile updated for faster ticket booking and SMS alerts</p>
+          </div>
+          <button type="button" class="btn-outline-sm" *ngIf="!isEditingProfile" (click)="isEditingProfile = true">✏️ Edit Profile</button>
+        </div>
+
+        <div class="profile-form-grid">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" [(ngModel)]="userProfile.fullName" [readonly]="!isEditingProfile" />
+          </div>
+
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" [(ngModel)]="userProfile.dob" [readonly]="!isEditingProfile" />
+          </div>
+
+          <div class="form-group">
+            <label>Gender</label>
+            <select [(ngModel)]="userProfile.gender" [disabled]="!isEditingProfile">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Mobile Number (+91)</label>
+            <input type="tel" maxlength="10" [(ngModel)]="userProfile.mobile" [readonly]="!isEditingProfile" />
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" [(ngModel)]="userProfile.email" [readonly]="!isEditingProfile" />
+          </div>
+
+          <div class="form-group">
+            <label>State of Residence</label>
+            <select [(ngModel)]="userProfile.state" [disabled]="!isEditingProfile">
+              <option *ngFor="let st of indianStatesList" [value]="st">{{ st }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions-row" *ngIf="isEditingProfile">
+          <button type="button" class="btn-outline-sm" (click)="isEditingProfile = false">Cancel</button>
+          <button type="button" class="btn-primary-sm" (click)="saveProfileChanges()">✔ Save Profile</button>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 3: WALLET & OFFERS                                         -->
+      <!-- ============================================================== -->
+      <section *ngIf="activeTab === 'wallet'" class="panel-section-stack">
+        <div class="wallet-hero-card">
+          <div>
+            <span>Available redBus Wallet Balance</span>
+            <h2>₹{{ walletBalance }}.00</h2>
+            <small>100% usable on Primo, VRL, Zingbus, Orange &amp; sleeper coaches</small>
+          </div>
+          <div class="wallet-badge-icon">💰</div>
+        </div>
+
+        <div class="panel-card-box">
+          <h3>Exclusive Member Promo Codes</h3>
+          <div class="promo-codes-grid">
+            <div class="promo-ticket-tile">
+              <div>
+                <span class="promo-tag pink">WOMEN10</span>
+                <p>Flat 10% OFF on female bookings across partner buses</p>
+              </div>
+              <button type="button" class="btn-primary-sm" (click)="copyPromoCode('WOMEN10')">Copy</button>
+            </div>
+            <div class="promo-ticket-tile">
+              <div>
+                <span class="promo-tag green">SUPERHIT</span>
+                <p>Instant ₹200 OFF on intercity multi-axle sleeper coaches</p>
+              </div>
+              <button type="button" class="btn-primary-sm" (click)="copyPromoCode('SUPERHIT')">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card-box">
+          <h3>Recent Wallet Activity</h3>
+          <div class="txn-list">
+            <div class="txn-row" *ngFor="let tx of walletTransactions">
+              <div>
+                <strong>{{ tx.title }}</strong>
+                <small>{{ tx.date }} • Ref: {{ tx.id }}</small>
+              </div>
+              <strong [class.credit]="tx.type === 'credit'" [class.debit]="tx.type === 'debit'">
+                {{ tx.type === 'credit' ? '+' : '-' }}₹{{ tx.amount }}
+              </strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 4: CO-TRAVELLERS                                           -->
+      <!-- ============================================================== -->
+      <section *ngIf="activeTab === 'travellers'" class="panel-card-box">
+        <div class="panel-header-bar">
+          <div>
+            <h2>Saved Co-Travellers</h2>
+            <p class="panel-sub">Autofill passenger details in 1 click during seat booking</p>
+          </div>
+          <button type="button" class="btn-primary-sm" (click)="showAddTravellerForm = !showAddTravellerForm">
+            {{ showAddTravellerForm ? '✕ Close' : '+ Add Co-Traveller' }}
+          </button>
+        </div>
+
+        <div class="add-traveller-drawer" *ngIf="showAddTravellerForm">
+          <input type="text" [(ngModel)]="newTravellerName" placeholder="Full Name" />
+          <input type="number" [(ngModel)]="newTravellerAge" placeholder="Age" min="1" max="120" />
+          <select [(ngModel)]="newTravellerGender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+          <button type="button" class="btn-primary-sm" (click)="addCoTraveller()">Save</button>
+        </div>
+
+        <div class="travellers-grid">
+          <div class="traveller-tile" *ngFor="let ct of coTravellers">
+            <div class="ct-left">
+              <span class="ct-avatar">{{ ct.gender === 'Female' ? '👩' : '👨' }}</span>
+              <div>
+                <strong>{{ ct.name }}</strong>
+                <small>{{ ct.gender }} • {{ ct.age }} years</small>
+              </div>
+            </div>
+            <button type="button" class="btn-icon-del" (click)="removeCoTraveller(ct.id)" title="Remove">🗑️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 5: SAVED UPI & CARDS                                       -->
+      <!-- ============================================================== -->
+      <section *ngIf="activeTab === 'payments'" class="panel-card-box">
+        <div class="panel-header-bar">
+          <div>
+            <h2>Saved UPI IDs &amp; Instant Checkout</h2>
+            <p class="panel-sub">Zero convenience fee on all UPI &amp; QR payments</p>
+          </div>
+        </div>
+
+        <div class="upi-add-row">
+          <input type="text" [(ngModel)]="newUpiInput" placeholder="Enter new UPI ID (e.g. aditya&#64;okicici)" />
+          <button type="button" class="btn-primary-sm" (click)="addUpiId()">+ Link UPI</button>
+        </div>
+
+        <div class="upi-list-stack">
+          <div class="upi-item-card" *ngFor="let upi of savedUpiIds">
+            <div>
+              <strong>⚡ {{ upi }}</strong>
+              <small>Verified Instant UPI Handle</small>
+            </div>
+            <button type="button" class="btn-outline-sm" (click)="removeUpiId(upi)">Remove</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 6: 24x7 HELP & FAQs                                        -->
+      <!-- ============================================================== -->
+      <section *ngIf="activeTab === 'help'" class="panel-card-box">
+        <div class="panel-header-bar">
+          <div>
+            <h2>24x7 Customer Support &amp; FAQs</h2>
+            <p class="panel-sub">Helpline: 080-39412345 • support&#64;redbus-clone.in</p>
+          </div>
+        </div>
+
+        <div class="faq-stack">
+          <div class="faq-item" *ngFor="let item of faqs; let i = index" (click)="openFaqIndex = openFaqIndex === i ? null : i">
+            <div class="faq-q">
+              <strong>{{ item.q }}</strong>
+              <span>{{ openFaqIndex === i ? '▲' : '▼' }}</span>
+            </div>
+            <p class="faq-a" *ngIf="openFaqIndex === i">{{ item.a }}</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
   </div>
+</div>

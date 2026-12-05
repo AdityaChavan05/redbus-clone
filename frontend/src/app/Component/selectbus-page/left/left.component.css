@@ -1,289 +1,344 @@
-.left-filter-container {
+:host {
+  display: block;
+  width: 100%;
+  font-family: 'Montserrat', 'Segoe UI', Roboto, sans-serif;
+}
+
+.rb-filter-sidebar {
+  width: 100%;
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.filter-box-card {
-  background: var(--rb-card-bg, #ffffff);
-  border: 1px solid var(--rb-border, #e5e7eb);
-  border-radius: 16px;
-  padding: 16px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-}
-
-.filter-header-row {
+/* Header */
+.rb-filter-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
 }
 
-.fh-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.filter-header-row h3 {
-  margin: 0;
-  font-size: 0.95rem;
+.rb-filter-title {
+  font-size: 0.78rem;
   font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #4b5563;
 }
 
-.active-count-badge {
-  background: #d84e55;
-  color: #ffffff;
-  font-size: 0.68rem;
-  font-weight: 900;
-  padding: 2px 7px;
-  border-radius: 999px;
-}
-
-.btn-clear-filters {
+.rb-clear-btn {
   background: transparent;
   border: none;
   color: #d84e55;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 800;
   cursor: pointer;
+  padding: 2px 6px;
 }
 
-.smart-tip-banner {
-  width: 100%;
-  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-  color: #e2e8f0;
-  border: 1px solid #334155;
-  border-radius: 10px;
-  padding: 9px 12px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  margin-bottom: 12px;
+.rb-clear-btn:hover {
+  text-decoration: underline;
 }
 
-.filter-pills-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+/* Quick Tip */
+.rb-tip-banner {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.75rem;
 }
 
-.filter-pill-btn {
-  width: 100%;
-  background: var(--rb-card-inner, #f8fafc);
-  border: 1px solid var(--rb-border-subtle, #cbd5e1);
-  color: var(--rb-text-main, #1e293b);
-  border-radius: 22px;
-  padding: 9px 14px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-
-.filter-pill-btn:hover {
-  border-color: #d84e55;
-}
-
-.filter-pill-btn.active {
-  background: linear-gradient(135deg, #d84e55 0%, #be123c 100%) !important;
-  border-color: #fb7185 !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(216, 78, 85, 0.3);
-}
-
-.pill-check {
-  font-weight: 900;
-}
-
-.dep-time-section {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--rb-border, #e5e7eb);
+/* Filter Sections */
+.rb-filter-section {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f3f4f6;
 }
 
-.dep-time-section h4 {
-  margin: 0 0 4px;
+.rb-section-heading {
   font-size: 0.72rem;
   font-weight: 800;
-  color: var(--rb-text-muted, #6b7280);
   letter-spacing: 0.5px;
+  color: #6b7280;
 }
 
-.dep-check-row {
+/* Feature Pills */
+.rb-pill-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rb-filter-pill {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 10px;
-  border-radius: 10px;
-  font-size: 0.78rem;
-  font-weight: 700;
+  background: #f9fafb;
+  color: #1f2937;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
   cursor: pointer;
-  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  text-align: left;
 }
 
-.dep-check-row.checked {
-  background: rgba(216, 78, 85, 0.14);
-  border-color: rgba(216, 78, 85, 0.45);
-  color: #f43f5e;
+.rb-filter-pill:hover {
+  border-color: #d84e55;
+  background: #fff1f2;
+  color: #be123c;
 }
 
-.dep-check-row input {
-  accent-color: #d84e55;
+.rb-filter-pill.active {
+  background: #fff1f2;
+  border-color: #d84e55;
+  color: #d84e55;
+  font-weight: 700;
+}
+
+.pill-icon {
+  font-size: 0.9rem;
+  width: 18px;
+  text-align: center;
+}
+
+/* Departure Time Checkboxes */
+.rb-checkbox-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rb-check-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.rb-check-row:hover {
+  color: #d84e55;
+}
+
+.rb-check-row input[type="checkbox"] {
   width: 15px;
   height: 15px;
+  accent-color: #d84e55;
+  cursor: pointer;
+  margin: 0;
 }
 
-/* AESTHETIC WIDGET CARDS BELOW FILTERS */
-.aesthetic-sidebar-card {
-  background: var(--rb-card-bg, #ffffff);
-  border: 1px solid var(--rb-border, #e5e7eb);
-  border-radius: 16px;
-  padding: 16px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+.chk-icon {
+  font-size: 0.88rem;
 }
 
-.route-telemetry-card {
-  background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
-  border-color: #334155;
-  color: #f8fafc;
+/* Live Route Insight Card */
+.rb-insight-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.asc-header {
+.insight-top-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
 }
 
-.asc-badge {
-  background: rgba(56, 189, 248, 0.18);
-  color: #38bdf8;
-  font-size: 0.62rem;
-  font-weight: 900;
-  padding: 3px 8px;
-  border-radius: 6px;
+.insight-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #64748b;
+  letter-spacing: 0.4px;
 }
 
-.asc-pulse {
-  color: #4ade80;
+.ontime-badge {
   font-size: 0.68rem;
   font-weight: 800;
+  color: #16a34a;
 }
 
-.route-telemetry-card h4 {
-  margin: 0 0 10px;
-  font-size: 0.92rem;
+.insight-route-name {
+  font-size: 0.88rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #0f172a;
 }
 
-.telemetry-stats-grid {
+.insight-metrics-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin-bottom: 10px;
 }
 
-.t-stat {
-  background: rgba(15, 23, 42, 0.65);
-  border: 1px solid #334155;
-  border-radius: 10px;
-  padding: 8px 10px;
+.metric-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 7px 9px;
 }
 
-.t-stat span {
+.m-lbl {
   display: block;
-  font-size: 0.65rem;
-  color: #94a3b8;
+  font-size: 0.66rem;
+  color: #64748b;
 }
 
-.t-stat strong {
-  font-size: 0.85rem;
+.m-val {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 2px;
+}
+
+.insight-desc {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: #64748b;
+}
+
+/* Women Priority Shield */
+.rb-women-shield-card {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+  border: 1px solid #fecdd3;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.shield-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: #9f1239;
+  margin-bottom: 4px;
+}
+
+.shield-code {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #be123c;
+}
+
+.shield-code span {
+  background: #ffffff;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px dashed #e11d48;
+}
+
+/* ================= DARK MODE SUPPORT ================= */
+:host-context(.dark-mode) .rb-filter-sidebar,
+:host-context(.dark-theme) .rb-filter-sidebar {
+  background: #111827;
+  color: #f9fafb;
+  border-color: #1f2937;
+}
+
+:host-context(.dark-mode) .rb-filter-header,
+:host-context(.dark-mode) .rb-filter-section,
+:host-context(.dark-theme) .rb-filter-header,
+:host-context(.dark-theme) .rb-filter-section {
+  border-color: #1f2937;
+}
+
+:host-context(.dark-mode) .rb-filter-title,
+:host-context(.dark-mode) .rb-section-heading,
+:host-context(.dark-theme) .rb-filter-title,
+:host-context(.dark-theme) .rb-section-heading {
+  color: #9ca3af;
+}
+
+:host-context(.dark-mode) .rb-tip-banner,
+:host-context(.dark-theme) .rb-tip-banner {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fcd34d;
+}
+
+:host-context(.dark-mode) .rb-filter-pill,
+:host-context(.dark-theme) .rb-filter-pill {
+  background: #1f2937;
+  color: #f3f4f6;
+  border-color: #374151;
+}
+
+:host-context(.dark-mode) .rb-filter-pill:hover,
+:host-context(.dark-theme) .rb-filter-pill:hover {
+  background: #273244;
+  border-color: #f43f5e;
+  color: #ffffff;
+}
+
+:host-context(.dark-mode) .rb-filter-pill.active,
+:host-context(.dark-theme) .rb-filter-pill.active {
+  background: rgba(216, 78, 85, 0.25);
+  border-color: #f43f5e;
+  color: #ffffff;
+}
+
+:host-context(.dark-mode) .rb-check-row,
+:host-context(.dark-theme) .rb-check-row {
+  color: #e5e7eb;
+}
+
+:host-context(.dark-mode) .rb-insight-card,
+:host-context(.dark-theme) .rb-insight-card {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+:host-context(.dark-mode) .insight-route-name,
+:host-context(.dark-mode) .m-val,
+:host-context(.dark-theme) .insight-route-name,
+:host-context(.dark-theme) .m-val {
   color: #f8fafc;
 }
 
-.asc-note {
-  margin: 0;
-  font-size: 0.7rem;
-  color: #94a3b8;
-  line-height: 1.4;
+:host-context(.dark-mode) .metric-box,
+:host-context(.dark-theme) .metric-box {
+  background: #1e293b;
+  border-color: #334155;
 }
 
-.women-shield-card {
-  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
-  border-color: #f472b6;
-  color: #831843;
+:host-context(.dark-mode) .rb-women-shield-card,
+:host-context(.dark-theme) .rb-women-shield-card {
+  background: rgba(225, 29, 72, 0.18);
+  border-color: rgba(244, 63, 94, 0.38);
 }
 
-:host-context(body.dark-mode) .women-shield-card {
-  background: linear-gradient(135deg, rgba(131, 24, 67, 0.35), rgba(157, 23, 77, 0.22));
-  border-color: #ec4899;
-  color: #fbcfe8;
+:host-context(.dark-mode) .shield-header,
+:host-context(.dark-mode) .shield-code,
+:host-context(.dark-theme) .shield-header,
+:host-context(.dark-theme) .shield-code {
+  color: #fda4af;
 }
 
-.wsc-top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.wsc-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.15rem;
-}
-
-.wsc-top strong {
-  display: block;
-  font-size: 0.82rem;
-  font-weight: 900;
-}
-
-.wsc-top span {
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: #db2777;
-}
-
-:host-context(body.dark-mode) .wsc-top span {
-  color: #f9a8d4;
-}
-
-.women-shield-card p {
-  margin: 0;
-  font-size: 0.72rem;
-  line-height: 1.45;
-}
-
-.fleet-assurance-card h5 {
-  margin: 0 0 10px;
-  font-size: 0.84rem;
-  font-weight: 800;
-}
-
-.fleet-assurance-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 0.74rem;
-  color: var(--rb-text-muted, #475569);
+:host-context(.dark-mode) .shield-code span,
+:host-context(.dark-theme) .shield-code span {
+  background: #1f2937;
+  color: #fecdd3;
 }

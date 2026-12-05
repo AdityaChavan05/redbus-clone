@@ -38,8 +38,8 @@
       </div>
 
       <div class="quick-date-buttons">
-        <button type="button" class="btn-pill-date" (click)="journeyDate = '23 Nov, 2026'; updateCityContext()">{{ t('chip_today') }}</button>
-        <button type="button" class="btn-pill-date" (click)="journeyDate = '24 Nov, 2026'; updateCityContext()">{{ t('chip_tomorrow') }}</button>
+        <button type="button" class="btn-pill-date" (click)="journeyDate = '28 Nov, 2026'; updateCityContext()">{{ t('chip_today') }}</button>
+        <button type="button" class="btn-pill-date" (click)="journeyDate = '29 Nov, 2026'; updateCityContext()">{{ t('chip_tomorrow') }}</button>
       </div>
 
       <button type="button" class="btn-search-icon-red" (click)="updateCityContext()">🔍</button>
@@ -85,7 +85,7 @@
           </label>
         </div>
 
-        <!-- TOP PROMO STRIP (WITH OPERATOR PHOTOS) -->
+        <!-- TOP PROMO STRIP (WITH OPERATOR-SPECIFIC PHOTOS) -->
         <div class="promo-strip-grid">
 
           <!-- 1. VRL SuperBus Card -->
@@ -103,17 +103,17 @@
             </div>
           </div>
 
-          <!-- 2. Primo Rising Stars Card -->
+          <!-- 2. Zingbus Maxx & S.R.S. Rising Stars Card -->
           <div class="promo-card primo-blue has-photo">
             <div class="promo-card-top">
               <div class="promo-operator-thumb">
-                <img [src]="promoOperatorPhotos['srs'].url" alt="Primo Bus" (error)="handleImageError($event, promoOperatorPhotos['srs'])" />
+                <img [src]="promoOperatorPhotos['zingbus'].url" alt="Zingbus Maxx" (error)="handleImageError($event, promoOperatorPhotos['zingbus'])" />
               </div>
               <span class="primo-badge-tag">Primo ★</span>
             </div>
             <div class="promo-card-body">
-              <div class="promo-title">Rising Stars on redBus</div>
-              <div class="promo-caption">Top rated punctual operators</div>
+              <div class="promo-title">Zingbus Maxx &amp; Plus</div>
+              <div class="promo-caption">Top rated punctual multi-axle coaches</div>
             </div>
           </div>
 
@@ -171,7 +171,7 @@
           <strong>4,400+ bus operators on redBus • Daily verified schedules for {{ fromCity }} to {{ toCity }}</strong>
         </div>
 
-        <!-- SPECIAL OFFERS CAROUSEL -->
+        <!-- SPECIAL OFFERS CAROUSEL (OPERATOR-SPECIFIC PHOTOS) -->
         <div class="special-offers-box">
           <div class="offers-box-header">
             <h4 class="offers-title">{{ t('offers_heading') }}</h4>
@@ -219,12 +219,12 @@
             <!-- Coupon 3: BUS300 -->
             <div class="offer-coupon-card primo-offer-box modern-coupon">
               <div class="coupon-operator-thumb blue-ring">
-                <img [src]="promoOperatorPhotos['intrcity'].url" alt="IntrCity SmartBus" (error)="handleImageError($event, promoOperatorPhotos['intrcity'])" />
+                <img [src]="promoOperatorPhotos['zingbus'].url" alt="Zingbus Plus" (error)="handleImageError($event, promoOperatorPhotos['zingbus'])" />
                 <span class="thumb-mini-badge blue">PRIMO</span>
               </div>
               <div class="offer-txt">
                 <div class="coupon-meta-top">
-                  <span class="op-partner-tag blue">IntrCity &amp; Primo Fleet</span>
+                  <span class="op-partner-tag blue">Zingbus &amp; Primo Fleet</span>
                   <span class="code-box blue">BUS300</span>
                 </div>
                 <p>Instant savings up to ₹200 on Primo &amp; AC Sleeper coaches</p>
@@ -237,20 +237,25 @@
           </div>
         </div>
 
-        <!-- FILTERED BUS FLEET LISTINGS WITH LIVE BUS THUMBNAILS -->
+        <!-- FILTERED BUS FLEET LISTINGS (ONLY SHOWS DEDICATED PHOTOS FOR OPERATORS THAT HAVE THEM) -->
         <div class="buses-list-stack">
           <article *ngFor="let bus of filteredBusesList" class="bus-card-item" [class.women-partner-card]="bus.hasWomenOffer && isWomenBookingMode">
             <div class="bus-card-main-row">
 
-              <!-- Bus Thumbnail + Operator & Type -->
+              <!-- Bus Thumbnail (Only if operator has its own uploaded photos) + Operator & Type -->
               <div class="bus-operator-with-photo">
-                <div class="bus-card-thumb-box" (click)="openFloatingSeatDrawer(bus, 'highlights')" title="Click to view coach photos">
+                <div class="bus-card-thumb-box" (click)="openFloatingSeatDrawer(bus, 'highlights')" title="Click to view coach details">
                   <img
                     *ngIf="bus.photos && bus.photos.length > 0"
                     [src]="bus.photos[0].url"
                     [alt]="bus.operatorname"
                     (error)="handleImageError($event, bus.photos[0])" />
-                  <span class="photo-count-pill">📷 {{ bus.photos?.length || 10 }}</span>
+                  <span class="photo-count-pill" *ngIf="bus.photos && bus.photos.length > 0">📷 {{ bus.photos.length }}</span>
+
+                  <div *ngIf="!bus.photos || bus.photos.length === 0" style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e293b,#0f172a);color:#f8fafc;text-align:center;padding:4px;">
+                    <span style="font-size:1.25rem;">🚌</span>
+                    <strong style="font-size:0.62rem;letter-spacing:0.3px;">{{ bus.operatorname.split(' ')[0] }}</strong>
+                  </div>
                 </div>
 
                 <div class="bus-operator-block">
@@ -302,7 +307,7 @@
 
             <!-- Bottom Quick Links Row on Card -->
             <div class="bus-card-quick-links">
-              <a (click)="openFloatingSeatDrawer(bus, 'highlights')">{{ t('tab_highlights') }} &amp; Photos</a>
+              <a (click)="openFloatingSeatDrawer(bus, 'highlights')">{{ t('tab_highlights') }}<span *ngIf="bus.photos && bus.photos.length > 0"> &amp; Photos</span></a>
               <a (click)="openFloatingSeatDrawer(bus, 'boarding')">{{ t('tab_boarding') }} ({{ fromCity }})</a>
               <a (click)="openFloatingSeatDrawer(bus, 'dropping')">{{ t('tab_dropping') }} ({{ toCity }})</a>
               <a (click)="openFloatingSeatDrawer(bus, 'reviews')">{{ t('tab_reviews') }}</a>
@@ -544,8 +549,8 @@
             <div class="pane-rating-badge">★ {{ floatingSelectedBus.avgrating }} ({{ floatingSelectedBus.totalreview }})</div>
           </div>
 
-          <!-- Horizontal Photo Carousel (Multi-Format Resolver) -->
-          <div class="photos-strip-grid">
+          <!-- Horizontal Photo Carousel (Only renders if this operator has dedicated uploaded photos) -->
+          <div class="photos-strip-grid" *ngIf="floatingSelectedBus.photos && floatingSelectedBus.photos.length > 0">
             <div *ngFor="let photo of floatingSelectedBus.photos" class="photo-card-unit">
               <img [src]="photo.url" [alt]="photo.title" (error)="handleImageError($event, photo)" />
             </div>

@@ -44,6 +44,8 @@ export class RouteReviewsComponent implements OnInit, OnDestroy {
   showForm: boolean = false;
   activeOperatorFilter: string = 'all';
   activeSort: 'recent' | 'highest' | 'lowest' = 'recent';
+  formErrorMessage: string = '';
+  toastMessage: string = '';
 
   private langListener: any;
 
@@ -288,39 +290,121 @@ export class RouteReviewsComponent implements OnInit, OnDestroy {
     rev.helpfulCount += rev.hasMarkedHelpful ? 1 : -1;
   }
 
+  canEdit(rev: ReviewItem): boolean {
+    if (!rev.createdAt) return false;
+    const elapsed = Date.now() - rev.createdAt;
+    return elapsed <= 24 * 60 * 60 * 1000; // 24 hours lock
+  }
+
+  startEdit(rev: ReviewItem): void {
+    if (!this.canEdit(rev)) {
+      this.showToast('Editing locked: Reviews can only be edited within 24 hours of submission.');
+      return;
+    }
+    rev.isEditing = true;
+    rev.editComment = this.t(rev.commentKey);
+  }
+
+  saveEdit(rev: ReviewItem): void {
+    if (!rev.editComment || rev.editComment.trim().length < 20) {
+      this.showToast('Updated review must be at least 20 characters in length.');
+      return;
+    }
+    if (!this.canEdit(rev)) {
+      rev.isEditing = false;
+      this.showToast('24-hour editing window has expired.');
+      return;
+    }
+    rev.commentKey = rev.editComment.trim();
+    rev.isEditing = false;
+    this.showToast('Review updated successfully!');
+  }
+
+  cancelEdit(rev: ReviewItem): void {
+    rev.isEditing = false;
+  }
+
+  reportReview(rev: ReviewItem): void {
+    rev.isReported = true;
+    rev.isHidden = true;
+    this.recomputeStats();
+    this.showToast('Review reported and removed from public average.');
+  }
+
+  recomputeStats(): void {
+    const visible = this.reviews.filter(r => !r.isHidden);
+    if (visible.length === 0) return;
+    const sum = visible.reduce((acc, r) => acc + r.rating, 0);
+    this.stats.averageRating = +(sum / visible.length).toFixed(1);
+    this.stats.totalReviews = visible.length;
+  }
+
   submitNewReview(): void {
-    if (!this.newReview.title || !this.newReview.comment) return;
+    this.formErrorMessage = '';
+    const pnr = (this.newReview.pnr || '').trim();
+    const comment = (this.newReview.comment || '').trim();
+    const title = (this.newReview.title || '').trim();
+
+    if (!pnr || pnr.length < 6) {
+      this.formErrorMessage = 'Please enter a valid ticket PNR (minimum 6 characters) to verify completed journey.';
+      return;
+    }
+
+    if (this.reviews.some(r => r.pnr === pnr)) {
+      this.formErrorMessage = 'A verified review has already been submitted for this booking PNR.';
+      return;
+    }
+
+    if (!title) {
+      this.formErrorMessage = 'Please provide a review headline.';
+      return;
+    }
+
+    if (!comment || comment.length < 20) {
+      this.formErrorMessage = 'Review description must be at least 20 characters long (Task 6 requirement).';
+      return;
+    }
 
     this.reviews.unshift({
       id: `r-${Date.now()}`,
       reviewerNameKey: 'rev1_name',
       badgeKey: 'rev1_badge',
-      operatorKey: 'rev1_operator',
+      operatorKey: this.newReview.operator || 'rev1_operator',
       busTypeKey: 'rev1_bustype',
       routeKey: 'rev1_route',
-      dateKey: 'rev1_date',
+      dateKey: 'Today',
       rating: this.newReview.rating,
-      titleKey: this.newReview.title,
-      commentKey: this.newReview.comment,
+      titleKey: title,
+      commentKey: comment,
       helpfulCount: 1,
       hasMarkedHelpful: true,
-      verifiedTrip: true
+      verifiedTrip: true,
+      createdAt: Date.now(),
+      pnr: pnr
     });
 
     this.showForm = false;
     this.newReview = { pnr: '', rating: 5, title: '', comment: '', operator: 'VRL Travels' };
-    this.stats.totalReviews++;
+    this.recomputeStats();
+    this.showToast('Verified review published successfully!');
+  }
+
+  showToast(msg: string): void {
+    this.toastMessage = msg;
+    setTimeout(() => {
+      this.toastMessage = '';
+    }, 3500);
   }
 
   get displayedReviews(): ReviewItem[] {
-    let list = [...this.reviews];
+    let list = this.reviews.filter(r => !r.isHidden);
 
     if (this.activeOperatorFilter === 'vrl') {
-      list = list.filter(r => r.id === 'r1');
+      list = list.filter(r => r.id === 'r1' || r.operatorKey.includes('VRL'));
     } else if (this.activeOperatorFilter === 'ksrtc') {
-      list = list.filter(r => r.id === 'r2');
+      list = list.filter(r => r.id === 'r2' || r.operatorKey.includes('KSRTC'));
     } else if (this.activeOperatorFilter === 'intrcity') {
-      list = list.filter(r => r.id === 'r3');
+      list = list.filter(r => r.id === 'r3' || r.operatorKey.includes('IntrCity'));
     }
 
     if (this.activeSort === 'highest') {
