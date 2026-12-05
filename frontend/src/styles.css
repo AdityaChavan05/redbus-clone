@@ -1,117 +1,295 @@
-/* You can add global styles to this file, and also import other style files */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+/* =========================================================
+   GLOBAL THEME VARIABLES & BASE STYLES
+   ========================================================= */
+:root {
+  --surface-color: #ffffff;
+  --surface-elevated: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --border-subtle: #e2e8f0;
+  --accent-red: #d84e55;
+  --accent-red-hover: #b83b42;
+  --bottom-nav-height: 68px;
+}
 
-* {
+:root.dark,
+:root.dark-theme,
+body.dark,
+body.dark-mode,
+body.dark-theme,
+.dark-mode {
+  --surface-color: #0f172a;
+  --surface-elevated: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --border-subtle: #334155;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #f8fafc;
-  color: #1e293b;
-  overflow-x: hidden;
+  width: 100%;
   max-width: 100vw;
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-img, video, canvas {
-  max-width: 100%;
-  height: auto;
-}
-
-@media (max-width: 991px) {
-  body {
-    padding-bottom: 72px;
-  }
+  overflow-x: hidden;
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
 }
 
 /* =========================================================
-   GLOBAL DARK MODE ACROSS ALL PAGES & COMPONENTS
+   MOBILE RESPONSIVE LAYOUT FIXES (<= 768px)
    ========================================================= */
-body.dark-mode,
-body.dark-theme {
-  background-color: #0b1120 !important;
-  color: #f1f5f9 !important;
-}
+@media (max-width: 768px) {
+  /* Keep root & scroll containers within viewport width and above bottom nav */
+  html,
+  body,
+  app-root,
+  main,
+  .main-content,
+  .page-container,
+  .container,
+  .container-fluid,
+  .search-results-container,
+  .bus-list-container,
+  .selectbus-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    overflow-x: hidden !important;
+  }
 
-body.dark-mode main,
-body.dark-mode .page-container,
-body.dark-mode .selectbus-container,
-body.dark-mode .selectbus-page-wrapper,
-body.dark-mode .route-planner-wrapper,
-body.dark-mode .route-planner-container,
-body.dark-mode .community-wrapper,
-body.dark-mode .community-container,
-body.dark-mode .reviews-wrapper,
-body.dark-mode .reviews-container,
-body.dark-mode .landing-wrapper {
-  background-color: #0b1120 !important;
-  color: #f1f5f9 !important;
-}
+  body,
+  app-root {
+    padding-bottom: calc(var(--bottom-nav-height) + 20px) !important;
+  }
 
-/* Cards, Sidebars & Drawers in Dark Mode */
-body.dark-mode .bus-card,
-body.dark-mode .filter-sidebar,
-body.dark-mode .left-filter-panel,
-body.dark-mode .summary-card,
-body.dark-mode .planner-card,
-body.dark-mode .review-card,
-body.dark-mode .post-card,
-body.dark-mode .offer-card-item,
-body.dark-mode .route-card-item,
-body.dark-mode .offer-modal-box,
-body.dark-mode .seat-drawer-panel,
-body.dark-mode .modal-content {
-  background-color: #162033 !important;
-  border-color: #293548 !important;
-  color: #f1f5f9 !important;
-}
+  /* Fix bottom navigation bar overlap, background bleed, and text wrapping */
+  nav.bottom-nav,
+  nav.mobile-nav,
+  nav.rb-bottom-nav,
+  .bottom-nav,
+  .mobile-bottom-nav,
+  .rb-bottom-nav,
+  .footer-nav,
+  [class*="bottom-nav"],
+  [class*="mobile-nav"] {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-height: var(--bottom-nav-height) !important;
+    background-color: var(--surface-elevated) !important;
+    color: var(--text-primary) !important;
+    border-top: 1px solid var(--border-subtle) !important;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12) !important;
+    z-index: 1050 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+    padding: 4px 2px !important;
+    gap: 0 !important;
+  }
 
-/* Headings & Text in Dark Mode */
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark-mode h3,
-body.dark-mode h4 {
-  color: #f8fafc !important;
-}
+  nav.bottom-nav > *,
+  nav.mobile-nav > *,
+  nav.rb-bottom-nav > *,
+  .bottom-nav > *,
+  .mobile-bottom-nav > *,
+  .rb-bottom-nav > *,
+  [class*="bottom-nav"] > *,
+  [class*="mobile-nav"] > * {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 4px 2px !important;
+    gap: 2px !important;
+  }
 
-body.dark-mode p,
-body.dark-mode span,
-body.dark-mode label {
-  color: inherit;
-}
+  nav.bottom-nav a,
+  nav.bottom-nav button,
+  nav.bottom-nav span,
+  nav.mobile-nav a,
+  nav.mobile-nav button,
+  nav.mobile-nav span,
+  .bottom-nav a,
+  .bottom-nav button,
+  .bottom-nav span,
+  .mobile-bottom-nav a,
+  .mobile-bottom-nav button,
+  .mobile-bottom-nav span,
+  .rb-bottom-nav a,
+  .rb-bottom-nav button,
+  .rb-bottom-nav span,
+  [class*="bottom-nav"] a,
+  [class*="bottom-nav"] button,
+  [class*="bottom-nav"] span {
+    white-space: nowrap !important;
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.01em !important;
+    max-width: 100% !important;
+  }
 
-/* Inputs, Selects & Textareas in Dark Mode */
-body.dark-mode input,
-body.dark-mode select,
-body.dark-mode textarea {
-  background-color: #0f172a !important;
-  color: #f8fafc !important;
-  border-color: #334155 !important;
-}
+  /* Ensure top promo / filter banner stretches cleanly across mobile width */
+  .primo-banner,
+  .promo-banner,
+  .selectbus-banner,
+  .top-banner,
+  .filter-summary,
+  .filter-summary-card,
+  [class*="promo-banner"],
+  [class*="primo-banner"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    flex-wrap: wrap !important;
+  }
 
-body.dark-mode input::placeholder,
-body.dark-mode textarea::placeholder {
-  color: #64748b !important;
-}
+  /* Keep bus result cards inside mobile screen & prevent right-edge button/price clipping */
+  .bus-card,
+  .bus-box,
+  .bus-item,
+  .bus-card-wrapper,
+  [class*="bus-card"],
+  [class*="bus-box"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 12px !important;
+    overflow: hidden !important;
+    background-color: var(--surface-elevated) !important;
+    border-color: var(--border-subtle) !important;
+  }
 
-/* Scrollbar Polish */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+  .bus-card .row,
+  .bus-box .row,
+  .bus-card-main,
+  .bus-box-main,
+  .bus-card-body,
+  .bus-main-row,
+  .bus-details-row,
+  .bus-info-container,
+  [class*="bus-card"] > div,
+  [class*="bus-box"] > div {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+  .bus-card .row,
+  .bus-box .row,
+  .bus-card-main,
+  .bus-box-main,
+  .bus-main-row,
+  .bus-details-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #94a3b8;
-  border-radius: 999px;
-}
+  /* Keep fare and View Seats button visible inside the card rather than pushed right */
+  .fare-box,
+  .price-box,
+  .bus-fare,
+  .bus-price,
+  .view-seats-box,
+  .seat-action,
+  .btn-view-seats,
+  .view-seats-btn,
+  [class*="fare"],
+  [class*="price-col"],
+  [class*="seat-btn"] {
+    position: static !important;
+    right: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+  }
 
-body.dark-mode ::-webkit-scrollbar-thumb {
-  background: #334155;
+  .btn-view-seats,
+  .view-seats-btn,
+  button[class*="view-seat"],
+  a[class*="view-seat"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+  }
+
+  /* Make bottom card action bar (Highlights, Boarding, Dropping, Reviews, Cancellation) scroll horizontally */
+  .bus-card-footer,
+  .bus-box-footer,
+  .card-footer-links,
+  .bus-links,
+  .bus-tabs,
+  .amenities-row,
+  [class*="card-footer"],
+  [class*="bus-footer"],
+  [class*="footer-links"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px !important;
+    padding-top: 8px !important;
+    padding-bottom: 6px !important;
+    border-top: 1px solid var(--border-subtle);
+    scrollbar-width: none;
+  }
+
+  .bus-card-footer::-webkit-scrollbar,
+  .bus-box-footer::-webkit-scrollbar,
+  .card-footer-links::-webkit-scrollbar,
+  .bus-links::-webkit-scrollbar,
+  .bus-tabs::-webkit-scrollbar,
+  [class*="card-footer"]::-webkit-scrollbar,
+  [class*="bus-footer"]::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bus-card-footer > *,
+  .bus-box-footer > *,
+  .card-footer-links > *,
+  .bus-links > *,
+  .bus-tabs > *,
+  [class*="card-footer"] > *,
+  [class*="bus-footer"] > * {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 12px !important;
+  }
 }
