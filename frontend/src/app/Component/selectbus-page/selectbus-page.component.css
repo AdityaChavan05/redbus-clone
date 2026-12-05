@@ -2133,3 +2133,121 @@ body.dark-mode .rb-sleeper-rect.sold {
     grid-template-columns: 1fr;
   }
 }
+/* =========================================================
+   MOBILE RESPONSIVE BUS CARD & VIEW SEATS FIX (<= 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .bus-card-item {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px !important;
+    overflow: hidden !important;
+  }
+
+  .bus-card-main-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .bus-card-main-row > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    position: static !important;
+    right: auto !important;
+    left: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Keep operator photo compact beside operator details */
+  .bus-card-thumb-box {
+    width: 76px !important;
+    height: 56px !important;
+    flex: 0 0 76px !important;
+  }
+
+  /* Ensure View Seats button fits cleanly inside the card */
+  .bus-card-main-row button,
+  .bus-card-main-row a[class*="seat"],
+  .bus-card-main-row button[class*="seat"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+/* =========================================================
+   MOBILE RESPONSIVE BUS CARD, TABS & VIEW SEATS (<= 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .bus-card-item {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px !important;
+    overflow: hidden !important;
+  }
+
+  .bus-card-main-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .bus-card-main-row > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    position: static !important;
+    right: auto !important;
+    left: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Keep operator photo compact beside operator details */
+  .bus-card-thumb-box {
+    width: 76px !important;
+    height: 56px !important;
+    flex: 0 0 76px !important;
+  }
+
+  /* Keep View seats / action buttons inside card bounds */
+  .bus-card-main-row button,
+  .bus-card-main-row a[class*="seat"],
+  .bus-card-main-row button[class*="seat"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Prevent right-edge clipping on info/policy tab strips */
+  .bus-card-item [class*="tab"],
+  .bus-card-item [class*="tabs"],
+  .bus-card-item [class*="policy"],
+  .bus-card-item [class*="action-row"],
+  .bus-card-item [class*="footer"] {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box !important;
+  }
+
+  .bus-card-item [class*="tab"] > *,
+  .bus-card-item [class*="tabs"] > *,
+  .bus-card-item [class*="policy"] > *,
+  .bus-card-item [class*="action-row"] > * {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+}
